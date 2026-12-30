@@ -1,11 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-</head>
-<body>
+  <title>Challenge GDG - Sparkle 2027</title>
   
+  <script src="https://cdn.tailwindcss.com"></script> 
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">    
+</head>
+<body class="bg-black text-zinc-200 min-h-screen flex flex-col items-center justify-center p-4 md:p-8 select-none">
+  <div id="countdown" class="w-full max-w-7xl grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 md:gap-7">
+    <!-- Injecté en JS -->
+  </div>
+
+  <div class="mt-8 flex flex-col items-center gap-3">
+    <p id="status-text" class="text-xs tracking-widest uppercase text-zinc-500">
+      Nouvel An 2027
+    </p>
+  </div>
+
+  <script src="js/countDown.js"></script>
 </body>
 </html>

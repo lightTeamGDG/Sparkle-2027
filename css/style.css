@@ -1,0 +1,60 @@
+.font-flip {
+  font-family: 'Anton', Impact, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.flip-card {
+  perspective: 400px;
+}
+
+.card-half {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-top,
+.card-top-flip {
+  top: 0;
+  transform-origin: bottom center;
+  border-bottom: 3px solid #050505;
+}
+
+.card-bottom,
+.card-bottom-flip {
+  bottom: 0;
+  transform-origin: top center;
+  border-top: 3px solid rgba(255, 255, 255, 0.04);
+}
+
+.card-top span,
+.card-top-flip span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200%;
+  line-height: 1;
+}
+
+.card-bottom span,
+.card-bottom-flip span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200%;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.card-bottom-flip {
+  transform: rotateX(90deg);
+}
