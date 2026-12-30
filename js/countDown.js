@@ -13,15 +13,14 @@ const MINUTE = SECOND * 60;
 const HOUR = MINUTE * 60;
 const DAY = HOUR * 24;
 
-const countdownEl = document.getElementById("countdown");
-const statusEl = document.getElementById("status-text");
-const toggleBtn = document.getElementById("toggle-btn");
+const countDownElement = document.getElementById("countdown");
+const statusElement = document.getElementById("status-text");
 
 const lastValues = { days: null, hours: null, minutes: null, seconds: null };
 let isPaused = false;
 
 function buildCards() {
-  const cardsMarkup = UNITS.map(({ id, label }) => `
+  const cardsHTML = UNITS.map(({ id, label }) => `
     <div class="flex flex-col items-center">
       <div id="unit-${id}" class="flip-card relative w-full h-36 sm:h-36 md:h-52 lg:h-64 rounded-2xl bg-[#121212] overflow-hidden">
         <div class="card-half card-top bg-[#141414] text-[#d4d4d8]">
@@ -43,7 +42,7 @@ function buildCards() {
     </div>
   `).join("");
 
-  countdownEl.innerHTML = cardsMarkup;
+  countDownElement.innerHTML = cardsHTML;
 }
 
 // Récupère les éléments DOM d'une carte précise
@@ -116,7 +115,7 @@ function tick() {
   updateCard("seconds", seconds);
 
   if (remaining <= 0) {
-    statusEl.textContent = "Bonne année 2027 !";
+    statusElement.textContent = "Bonne année 2027 !";
   }
 }
 
