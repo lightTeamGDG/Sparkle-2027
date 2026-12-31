@@ -1,4 +1,4 @@
-﻿# Sparkle 2027 — GDG Groupe E : Light
+﻿# Sparkle 2027 — GDG Groupe E : LightTeam
 
 Un challenge, Une landing page de fin d’année imaginée pour célébrer l’arrivée de **2027** avec un décompte animé jusqu’à la nouvelle année, suivi d’un feu d’artifice pour marquer le passage à minuit. 
 
