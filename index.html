@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="fr" class="scroll-smooth">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,20 +12,17 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body class="bg-black text-zinc-200 min-h-screen overflow-x-hidden selection:bg-amber-400/30 selection:text-amber-200">
 
-  <!-- Canvas des feux d'artifice -->
+  <!-- Canvas des feux d'artifice (se déclenche à 0) -->
   <canvas id="fireworks-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-10 hidden"></canvas>
 
-  <!-- Navbar -->
-  <header id="site-header"
-    class="gsap-nav fixed top-0 left-0 right-0 z-40 border-b border-white/10 bg-black/55 text-zinc-200 backdrop-blur-xl">
+  <!-- Navbar fixe (transition GSAP vers le blanc sur #wishes) -->
+  <header id="site-header" class="gsap-nav fixed top-0 left-0 right-0 z-40 border-b border-white/10 bg-black/55 text-zinc-200 backdrop-blur-xl">
     <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between">
       <a href="#hero" class="nav-brand font-flip text-xl tracking-wider text-white flex items-center gap-2.5">
         <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
@@ -38,8 +34,7 @@
         <a href="#holiday-mood" class="hover:opacity-75 transition">Ambiance</a>
         <a href="#wishes" class="hover:opacity-75 transition">Vœux</a>
       </nav>
-      <a href="#wishes"
-        class="nav-cta inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-zinc-100 text-black text-xs font-medium tracking-wide transition">
+      <a href="#wishes" class="nav-cta inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-zinc-100 text-black text-xs font-medium tracking-wide transition">
         Envoyer un vœu
       </a>
     </div>
@@ -49,20 +44,17 @@
   <main class="relative z-20">
 
     <!-- ===== HERO SECTION : DÉCOMPTE ===== -->
-    <section id="hero"
-      class="min-h-screen pt-24 pb-16 px-4 md:px-8 flex flex-col items-center justify-center max-w-7xl mx-auto">
+    <section id="hero" class="min-h-screen pt-24 pb-16 px-4 md:px-8 flex flex-col items-center justify-center max-w-7xl mx-auto">
 
       <!-- Bannière si l'utilisateur ouvre un lien de vœux -->
-      <div id="wish-banner"
-        class="hidden gsap-hero mb-8 w-full max-w-2xl text-center bg-[#141414]/85 border border-amber-400/20 backdrop-blur-md rounded-2xl p-6 shadow-2xl">
+      <div id="wish-banner" class="hidden gsap-hero mb-8 w-full max-w-2xl text-center bg-[#141414]/85 border border-amber-400/20 backdrop-blur-md rounded-2xl p-6 shadow-2xl">
         <p id="wish-from" class="text-[11px] tracking-[0.25em] uppercase text-amber-300 mb-2"></p>
         <p id="wish-text" class="text-lg sm:text-2xl text-zinc-100 font-medium leading-relaxed"></p>
       </div>
 
       <!-- Titre Hero -->
       <div class="text-center mb-10 sm:mb-14">
-        <h1 id="status-text"
-          class="gsap-hero font-flip text-5xl sm:text-7xl md:text-8xl text-white tracking-tight leading-none">
+        <h1 id="status-text" class="gsap-hero font-flip text-5xl sm:text-7xl md:text-8xl text-white tracking-tight leading-none">
           BIENTÔT 2027
         </h1>
         <p class="gsap-hero text-xs sm:text-sm uppercase tracking-[0.3em] text-zinc-300/20 mb-3">
@@ -70,19 +62,17 @@
         </p>
       </div>
 
-      <!-- Décompte -->
+      <!-- Décompte (Flip Cards) -->
       <div id="countdown" class="gsap-hero w-full grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 md:gap-7">
         <!-- Généré par js/countDown.js -->
       </div>
 
       <!-- Boutons d'action -->
       <div class="gsap-hero mt-12 flex flex-wrap items-center justify-center gap-4">
-        <a href="#wishes"
-          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-zinc-100 hover:bg-white text-black text-sm font-medium tracking-wide transition">
+        <a href="#wishes" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-zinc-100 hover:bg-white text-black text-sm font-medium tracking-wide transition">
           Créer mes vœux 2027
         </a>
-        <a href="#highlights"
-          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-sm tracking-wide transition">
+        <a href="#highlights" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-sm tracking-wide transition">
           <i data-lucide="arrow-down" class="w-4 h-4"></i>
           Découvrir
         </a>
@@ -98,35 +88,32 @@
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <article class="gsap-card p-7 rounded-2xl bg-[#111113]/85 border border-white/10 backdrop-blur-md">
-          <div
-            class="w-11 h-11 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-300 mb-5">
+          <div class="w-11 h-11 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-300 mb-5">
             <i data-lucide="timer" class="w-5 h-5"></i>
           </div>
           <h3 class="text-lg font-medium text-white mb-2">Décompte en direct</h3>
           <p class="text-sm text-zinc-400 leading-relaxed">
-            Suivez chaque seconde ensemble avec les gens que vous aimez jusqu'à la nouvelle année.
+            Suivez chaque seconde jusqu'à la nouvelle année avec des animations flip-card fluides et précises.
           </p>
         </article>
 
         <article class="gsap-card p-7 rounded-2xl bg-[#111113]/85 border border-white/10 backdrop-blur-md">
-          <div
-            class="w-11 h-11 rounded-xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-sky-300 mb-5">
+          <div class="w-11 h-11 rounded-xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-sky-300 mb-5">
             <i data-lucide="flame" class="w-5 h-5"></i>
           </div>
-          <h3 class="text-lg font-medium text-white mb-2">Renforcer votre optimisme</h3>
+          <h3 class="text-lg font-medium text-white mb-2">Show pyro numérique</h3>
           <p class="text-sm text-zinc-400 leading-relaxed">
-            À zéro, Vous rentrerez dans une nouvelle année. Soyez optimiste, osez en cette année 2027.
+            À zéro, l'écran s'illumine automatiquement avec un feu d'artifice interactif en temps réel.
           </p>
         </article>
 
         <article class="gsap-card p-7 rounded-2xl bg-[#111113]/85 border border-white/10 backdrop-blur-md">
-          <div
-            class="w-11 h-11 rounded-xl bg-purple-400/10 border border-purple-400/20 flex items-center justify-center text-purple-300 mb-5">
+          <div class="w-11 h-11 rounded-xl bg-purple-400/10 border border-purple-400/20 flex items-center justify-center text-purple-300 mb-5">
             <i data-lucide="qr-code" class="w-5 h-5"></i>
           </div>
           <h3 class="text-lg font-medium text-white mb-2">Vœux instantanés</h3>
           <p class="text-sm text-zinc-400 leading-relaxed">
-            Générez un message personnalisé et partagez-le en un clic par lien, WhatsApp ou QR Code au monde.
+            Générez un message personnalisé et partagez-le en un clic par lien, WhatsApp ou QR Code.
           </p>
         </article>
       </div>
@@ -134,8 +121,7 @@
 
     <!-- ===== SECTION 2.5 : AMBIANCE FÊTES ===== -->
     <section id="holiday-mood" class="py-20 px-4 md:px-8 max-w-7xl mx-auto">
-      <div
-        class="gsap-holiday grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl bg-[#111113]/85 border border-white/10 backdrop-blur-xl p-6 sm:p-10 overflow-hidden shadow-2xl">
+      <div class="gsap-holiday grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl bg-[#111113]/85 border border-white/10 backdrop-blur-xl p-6 sm:p-10 overflow-hidden shadow-2xl">
 
         <div class="lg:col-span-6 space-y-5">
           <p class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-amber-300">
@@ -145,11 +131,10 @@
             LA CHALEUR AVANT LE COMPTE À REBOURS
           </h2>
           <p class="text-sm sm:text-base text-zinc-300/90 leading-relaxed">
-            Entre les lumières du sapin et l'impatience de minuit, entre les doutes de 2026 et les attentes de 2027 prennez un beau soupir, lever la tête et avancer, le plus beau reste à venir.
+            Entre les lumières du sapin et l'impatience de minuit, Sparkle 2027 prolonge l'ambiance des fêtes jusqu'à votre premier toast de l'année.
           </p>
           <div class="pt-2 flex flex-wrap gap-3">
-            <a href="#wishes"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-amber-400 hover:bg-amber-300 text-black text-xs sm:text-sm font-medium transition">
+            <a href="#wishes" class="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-amber-400 hover:bg-amber-300 text-black text-xs sm:text-sm font-medium transition">
               Glisser un mot doux
             </a>
           </div>
@@ -157,20 +142,97 @@
 
         <div class="lg:col-span-6">
           <div class="relative rounded-2xl overflow-hidden border border-white/10 aspect-[16/10] shadow-xl">
-            <img src="img/holy-tree.jpg" alt="Sapin de Noël illuminé et cheminée festive"
-              class="gsap-holiday-img w-full h-full object-cover scale-105">
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none">
-            </div>
-            <span
-              class="absolute bottom-3 left-4 text-[11px] uppercase tracking-[0.2em] text-zinc-200/90 bg-black/50 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
-              LightTeam Sparkle 2027
+            <img
+              src="img/holy-tree.jpg"
+              alt="Sapin de Noël illuminé et cheminée festive"
+              class="gsap-holiday-img w-full h-full object-cover scale-105"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none"></div>
+            <span class="absolute bottom-3 left-4 text-[11px] uppercase tracking-[0.2em] text-zinc-200/90 bg-black/50 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
+              Édition Sparkle • 2027
             </span>
           </div>
         </div>
 
       </div>
     </section>
+
+    <!-- ===== SECTION 3 : SYSTÈME DE VŒUX (FOND BLANC) ===== -->
+    <section id="wishes" class="relative py-28 px-4 md:px-8 bg-white text-zinc-900 border-t border-zinc-200">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+
+        <!-- Colonne gauche : Formulaire -->
+        <div class="gsap-slide-left p-7 sm:p-9 rounded-3xl bg-zinc-50 border border-zinc-200 shadow-xl shadow-zinc-900/5">
+          <p class="text-xs uppercase tracking-[0.25em] text-amber-600 font-medium mb-2">Partagez la magie</p>
+          <h2 class="font-flip text-4xl text-zinc-950 mb-3">ENVOYER VOS VŒUX</h2>
+          <p class="text-sm text-zinc-600 mb-7">
+            Écrivez votre message pour 2027. Il sera encodé directement dans votre lien de partage — sans inscription ni base de données.
+          </p>
+
+          <div class="space-y-5">
+            <div>
+              <label for="sender-name" class="block text-xs text-zinc-600 mb-2 uppercase tracking-wider">Ton prénom / nom</label>
+              <input id="sender-name" type="text" placeholder="Ex : Alex"
+                class="w-full rounded-xl bg-white border border-zinc-300 focus:border-zinc-900 outline-none px-4 py-3 text-sm text-zinc-900 placeholder-zinc-400 transition">
+            </div>
+
+            <div>
+              <label for="wish-message" class="block text-xs text-zinc-600 mb-2 uppercase tracking-wider">Ton message</label>
+              <textarea id="wish-message" rows="4" placeholder="Bonne et heureuse année 2027 pleine de réussite..."
+                class="w-full rounded-xl bg-white border border-zinc-300 focus:border-zinc-900 outline-none px-4 py-3 text-sm text-zinc-900 placeholder-zinc-400 resize-none transition"></textarea>
+            </div>
+
+            <button id="btn-generate-wish"
+              class="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white font-medium text-sm transition cursor-pointer">
+              <i data-lucide="wand-2" class="w-4 h-4"></i>
+              Générer le lien, WhatsApp & QR Code
+            </button>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Résultat & Partage -->
+        <div class="gsap-slide-right p-7 sm:p-9 rounded-3xl bg-zinc-50 border border-zinc-200 shadow-xl shadow-zinc-900/5 min-h-[340px] flex flex-col justify-center">
+
+          <!-- État d'attente -->
+          <div id="share-placeholder" class="text-center py-8">
+            <div class="w-12 h-12 rounded-2xl bg-white border border-zinc-200 flex items-center justify-center text-zinc-500 mx-auto mb-4">
+              <i data-lucide="send" class="w-5 h-5"></i>
+            </div>
+            <p class="text-zinc-800 font-medium mb-1">Votre carte de partage apparaîtra ici</p>
+            <p class="text-xs text-zinc-500">Remplissez le formulaire à gauche et cliquez sur « Générer ».</p>
+          </div>
+
+          <!-- Zone de partage générée -->
+          <div id="share-section" class="hidden space-y-5">
+            <p class="text-xs uppercase tracking-[0.2em] text-zinc-500">Lien personnalisé</p>
+            <div class="flex gap-2">
+              <input id="share-link" type="text" readonly
+                class="flex-1 rounded-xl bg-white border border-zinc-300 px-3.5 py-2.5 text-xs text-zinc-800 outline-none">
+              <button id="btn-copy-link"
+                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-xs text-white transition cursor-pointer whitespace-nowrap">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span id="copy-label">Copier</span>
+              </button>
+            </div>
+
+            <a id="btn-whatsapp" href="#" target="_blank" rel="noopener"
+              class="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-[#15803d] text-sm font-medium transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              Envoyer sur WhatsApp
+            </a>
+
+            <div class="flex flex-col items-center gap-3 pt-3">
+              <div class="p-3 bg-white border border-zinc-200 rounded-2xl shadow-sm">
+                <img id="wish-qr" alt="QR Code des vœux" width="170" height="170" class="block">
+              </div>
+              <span class="text-xs text-zinc-500">Scannez ce QR Code pour ouvrir vos vœux</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
   <footer class="relative z-20 bg-white border-t border-zinc-200 py-8 px-4 text-center text-xs text-zinc-500">
@@ -183,5 +245,4 @@
   <script src="js/countDown.js"></script>
   <script src="js/animations.js"></script>
 </body>
-
 </html>
