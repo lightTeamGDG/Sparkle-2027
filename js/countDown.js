@@ -1,4 +1,4 @@
-const targetDate = new Date(2027, 0, 1, 0, 0, 0, 0).getTime();
+const targetDate = new Date("2027-01-01T00:00:00").getTime();
 
 const UNITS = [
   { id: "days", label: "DAYS" },
@@ -7,7 +7,6 @@ const UNITS = [
   { id: "seconds", label: "SEC" }
 ];
 
-// Constantes de temps pour éviter les calculs répétitifs peu lisibles
 const SECOND = 1000;
 const MINUTE = SECOND * 60;
 const HOUR = MINUTE * 60;
@@ -45,7 +44,6 @@ function buildCards() {
   countDownElement.innerHTML = cardsHTML;
 }
 
-// Récupère les éléments DOM d'une carte précise
 function getCardElements(id) {
   const card = document.getElementById(`unit-${id}`);
   return {
@@ -58,7 +56,6 @@ function getCardElements(id) {
   };
 }
 
-// Met à jour une carte (et lance l'animation seulement si le chiffre change)
 function updateCard(id, value) {
   const nextVal = String(value).padStart(2, "0");
   const prevVal = lastValues[id];
@@ -67,7 +64,6 @@ function updateCard(id, value) {
 
   const { topVal, bottomVal, topFlip, topFlipVal, bottomFlip, bottomFlipVal } = getCardElements(id);
 
-  // Premier affichage : on remplit directement sans animer
   if (prevVal === null) {
     topVal.textContent = nextVal;
     bottomVal.textContent = nextVal;
@@ -77,7 +73,6 @@ function updateCard(id, value) {
     return;
   }
 
-  // Prépare les deux faces avant le basculement
   topVal.textContent = nextVal;
   bottomVal.textContent = prevVal;
   topFlipVal.textContent = prevVal;
@@ -100,7 +95,6 @@ function updateCard(id, value) {
   lastValues[id] = nextVal;
 }
 
-// Calcule et affiche le temps restant
 function tick() {
   const remaining = Math.max(0, targetDate - Date.now());
 
@@ -115,15 +109,14 @@ function tick() {
   updateCard("seconds", seconds);
 
   if (remaining <= 0) {
-    statusElement.textContent = "Bonne année 2027 !";
+    if (statusElement) statusElement.textContent = "BONNE ANNÉE 2027 !";
+    if (window.sparkleFireworks) window.sparkleFireworks.start();
   }
 }
 
-// Initialisation
 buildCards();
 tick();
 
-// Boucle d'animation
 setInterval(() => {
   if (!isPaused) tick();
 }, SECOND);
