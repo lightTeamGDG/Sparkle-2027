@@ -1,11 +1,29 @@
-﻿# Sparkle 2027 - GDG Groupe E : Light
- Landing Page de fin d'année 2026 
- Avec compteur
+﻿# Sparkle 2027 — GDG Groupe E : Light
 
-### Phase 01 : Initialisation des bibliothèques frontend (Tailwind Css, GSAP)
-### Phase 02 : Conception du décompteur
-mettre en place un décompteur animé permettant de suivre en temps réel le temps restant jusqu'à la nouvelle année
-### Phase 03 : Mise en place des différentes sections de la landing page
-Une section pour les voeux, et quelques sections supplémentaires pour rajouter de la height à la landing page
-### Phase 04 : Mettre en place un système de feux d'artifices (firework) pour la fin du décompte
-### Phase 05 : Animer l'ensemble de la page pour un rendu fluide et attractif
+Un challenge, Une landing page de fin d’année imaginée pour célébrer l’arrivée de **2027** avec un décompte animé jusqu’à la nouvelle année, suivi d’un feu d’artifice pour marquer le passage à minuit. 
+
+## Le projet
+
+Créer une page qui donne envie de rester jusqu’au compte à rebours final. On y retrouve une section de vœux et quelques sections supplémentaires et des animations fluides.
+
+### Phase 01 — Préparer le terrain
+
+Initialiser les bibliothèques nécessaires au projet, notamment **Tailwind CSS**, **lucide Icon** pour le style et **GSAP** pour les animations.
+
+### Phase 02 — Faire tourner le décompte
+
+Créer un décompte animé qui affiche en temps réel le temps restant avant l’arrivée de la nouvelle année.
+
+### Phase 03 — Donner vie à la landing page
+
+Mettre en place une section dédiée aux vœux, puis ajouter quelques sections complémentaires pour enrichir la page et prolonger la visite.
+
+### Phase 04 — Célébrer le passage à minuit
+
+Déclencher un feu d’artifice à la fin du décompte pour rendre le moment encore plus spécial. 
+
+### Phase 05 — Soigner les animations
+
+Animer l’ensemble de la page pour obtenir un rendu fluide, cohérent et agréable à parcourir.
+
+
